@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | RK Electricals - Trusted Since 2004</title>
+  <meta name="description" content="Learn about R K Electricals - Bengaluru's trusted electrical store since 2004. 20+ years of excellence at Bellandur Gate, Sarjapur Main Road."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#004db0',
+            'primary-dark': '#003a87',
+            'primary-mid': '#0064E0',
+            'primary-soft': 'rgba(0,100,224,0.10)',
+            'primary-50': '#EFF4FF',
+            'primary-100': '#DBEAFE',
+            canvas: '#FFFFFF',
+            surface: '#faf8ff',
+            'surface-low': '#f2f3fe',
+            ink: '#191b23',
+            'ink-2': '#424754',
+            'ink-3': '#65676B',
+            hairline: '#DCDFE4',
+            'hairline-soft': '#E4E6EB',
+          },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          borderRadius: { '3xl': '1.5rem', '4xl': '2rem', 'full': '9999px' },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* FAB */
+    .fab-action {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.8);
+      transition: opacity 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .fab-action.shown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .fab-action:nth-child(1) { transition-delay: 0.04s; }
+    .fab-action:nth-child(2) { transition-delay: 0.08s; }
+    #fab-main svg { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s; }
+    #fab-main.open #fab-icon-chat { transform: rotate(90deg) scale(0); opacity: 0; }
+    #fab-main.open #fab-icon-x    { transform: rotate(0deg) scale(1); opacity: 1; }
+    #fab-main:not(.open) #fab-icon-chat { transform: rotate(0deg) scale(1); opacity: 1; }
+    #fab-main:not(.open) #fab-icon-x    { transform: rotate(-90deg) scale(0); opacity: 0; }
+
+    /* Award card hover */
+    .award-card { transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease; }
+    .award-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,77,176,0.12); }
+  </style>
+</head>
+<body class="bg-surface font-sans text-ink antialiased">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-hairline-soft">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
+        <img src="./brand_assets/rk-logo.jpeg" alt="RK Electricals" class="h-10 w-auto object-contain"/>
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Home</a>
+        <a href="products.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Products</a>
+        <a href="about.html" class="text-sm font-semibold text-primary relative after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full">About</a>
+        <a href="contact.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-flex items-center gap-1.5 bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 select-none">
+          Shop Now
+        </a>
+        <button id="menu-btn" class="md:hidden p-2 rounded-lg text-ink-2 hover:bg-surface-low transition-colors duration-150" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="icon-ham" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+          <svg id="icon-x" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden bg-white border-t border-hairline-soft">
+    <div class="px-4 pt-3 pb-5 flex flex-col gap-1">
+      <a href="index.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Home</a>
+      <a href="products.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Products</a>
+      <a href="about.html" class="px-3 py-2.5 text-sm font-semibold text-primary bg-primary-50 rounded-lg">About</a>
+      <a href="contact.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Contact</a>
+      <a href="contact.html" class="mt-2 py-3 text-sm font-bold bg-primary text-white rounded-full text-center">Shop Now</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===================== HERO ===================== -->
+<section class="bg-white py-20 md:py-28 text-center relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div style="position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:80%;height:120%;background:radial-gradient(ellipse,rgba(0,100,224,0.05) 0%,transparent 65%);"></div>
+  </div>
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="inline-flex items-center gap-2 bg-primary-50 text-primary text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 reveal">
+      <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+      Established 2004
+    </div>
+    <h1 class="text-4xl sm:text-5xl md:text-[3.2rem] font-extrabold text-ink leading-[1.12] tracking-tight mb-5 reveal reveal-delay-1">
+      Over Two Decades of<br/><span class="text-primary-mid">Trusted Service</span>
+    </h1>
+    <p class="text-lg text-ink-2 leading-relaxed max-w-2xl mx-auto reveal reveal-delay-2">
+      RK Electricals has been the cornerstone of reliable electrical solutions in Bengaluru for over 20 years. Deep industry expertise, honest pricing, and a genuine commitment to finding the right solution for every customer.
+    </p>
+  </div>
+</section>
+
+
+<!-- ===================== OUR JOURNEY ===================== -->
+<section class="py-20 bg-surface">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+      <!-- Text -->
+      <div class="flex-1 reveal">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-4">Our Journey</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-ink leading-tight mb-5 tracking-tight">From a Modest Storefront to Bengaluru's Go-To</h2>
+        <div class="space-y-4 text-ink-2 text-[15px] leading-[1.75]">
+          <p>What started as a modest storefront in 2004 has evolved into one of Bengaluru's most trusted electrical destinations. Our journey is defined by a relentless pursuit of quality and a deep understanding of our customers' needs.</p>
+          <p>We've weathered industry shifts and technological advancements by remaining true to our core principle: providing exceptional products backed by knowledgeable, human-centric support. Our staff prioritizes the right fix over making a sale - and customers remember that.</p>
+          <p>Located at Bellandur Gate on Sarjapur Main Road, near Reliance Digital, we serve homeowners, professionals, and businesses alike - every day, from 9 AM to 9 PM.</p>
+        </div>
+      </div>
+
+      <!-- Timeline visual -->
+      <div class="flex-1 w-full max-w-md lg:max-w-none reveal reveal-delay-1">
+        <div class="relative space-y-4">
+          <div class="flex gap-4 bg-white rounded-2xl p-5 border border-hairline-soft shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center flex-shrink-0 text-white font-bold text-sm">2004</div>
+            <div>
+              <div class="font-semibold text-ink text-sm mb-1">Founded at Bellandur Gate</div>
+              <div class="text-xs text-ink-3 leading-relaxed">Opened our doors with a commitment to honest pricing and expert electrical guidance.</div>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white rounded-2xl p-5 border border-hairline-soft shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-primary fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-ink text-sm mb-1">Expanded Product Range</div>
+              <div class="text-xs text-ink-3 leading-relaxed">Added premium brands and repair services, becoming a true one-stop electrical shop.</div>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white rounded-2xl p-5 border border-hairline-soft shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-ink text-sm mb-1">4.9 Star Reputation</div>
+              <div class="text-xs text-ink-3 leading-relaxed">Earned a 4.9 Google rating from hundreds of loyal customers, building on 20+ years of trust.</div>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white rounded-2xl p-5 border border-primary-100 bg-primary-50 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center flex-shrink-0 text-white font-bold text-sm">Now</div>
+            <div>
+              <div class="font-semibold text-ink text-sm mb-1">Your Trusted Neighbor</div>
+              <div class="text-xs text-ink-3 leading-relaxed">Still the same commitment, still at Bellandur Gate - open every day, 9AM to 9PM.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== STATS ===================== -->
+<section id="about-stats-section" class="py-16 bg-primary">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-3 gap-6 md:gap-8">
+      <div class="text-center text-white">
+        <div class="text-4xl font-extrabold mb-1"><span class="stat-counter" data-target="20" data-suffix="+">0+</span></div>
+        <div class="text-sm text-blue-200 font-medium">Years of Service</div>
+      </div>
+      <div class="text-center text-white">
+        <div class="text-4xl font-extrabold mb-1 flex items-baseline justify-center gap-0.5">
+          <span class="stat-counter" data-target="4.9" data-decimal="1">0.0</span>
+          <svg class="w-5 h-5 text-yellow-300 fill-current mb-0.5" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+        </div>
+        <div class="text-sm text-blue-200 font-medium">Google Rating</div>
+      </div>
+      <div class="text-center text-white">
+        <div class="text-4xl font-extrabold mb-1"><span class="stat-counter" data-target="1000" data-suffix="+">0+</span></div>
+        <div class="text-sm text-blue-200 font-medium">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== MISSION & GOALS ===================== -->
+<section class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Our Values</div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-ink tracking-tight">What Drives Us</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Mission -->
+      <div class="bg-surface rounded-4xl p-8 md:p-10 border border-hairline-soft reveal">
+        <div class="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-ink mb-3">Our Mission</h3>
+        <p class="text-ink-2 text-[15px] leading-[1.75]">
+          To empower Bengaluru's homeowners and professionals with uncompromising quality in electrical hardware and repairs. We strive to be the most reliable and trustworthy electrical partner in the neighborhood - prioritizing the right solution over the easy sale.
+        </p>
+      </div>
+
+      <!-- Values -->
+      <div class="bg-surface rounded-4xl p-8 md:p-10 border border-hairline-soft reveal reveal-delay-1">
+        <div class="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-primary fill-current" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-ink mb-4">Our Commitments</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <span class="text-ink-2 text-[15px] leading-relaxed">Fair and transparent pricing on every product and service</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <span class="text-ink-2 text-[15px] leading-relaxed">Expert guidance that prioritizes the right fix over a quick sale</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <span class="text-ink-2 text-[15px] leading-relaxed">Hassle-free warranty support and after-sales service</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <span class="text-ink-2 text-[15px] leading-relaxed">Consistently open every single day, 9AM to 9PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== AWARDS & EXCELLENCE ===================== -->
+<section class="py-20 md:py-28 bg-surface">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <div class="text-center mb-16 reveal">
+      <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Recognition</div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-ink mb-4 tracking-tight">Awards &amp; Excellence</h2>
+      <p class="text-ink-2 max-w-xl mx-auto text-[15px] leading-relaxed">
+        As Atomberg's authorized dealer, we proudly carry an award-winning product range recognized by the Government of India, United Nations, WWF, and leading global design bodies.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-12">
+
+      <!-- Award 1: Image left, description right -->
+      <div class="flex flex-col md:flex-row items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.02.41%E2%80%AFPM.png" alt="Award ceremony" class="w-full h-full object-cover object-center"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">National Recognition</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">Prestigious National Award Ceremony</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Receiving national recognition for energy innovation and outstanding contribution to India's clean energy mission — presented by India's President at a formal national ceremony.</p>
+        </div>
+      </div>
+
+      <!-- Award 2: Description left, image right -->
+      <div class="flex flex-col md:flex-row-reverse items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.06%E2%80%AFPM.png" alt="National Energy Conservation Awards 2024" class="w-full h-full object-cover object-center"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">Government of India</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">National Energy Conservation Awards 2024</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Awarded at Vigyan Bhawan, New Delhi on 14th December 2024. Recognized for outstanding energy conservation innovation in the BLDC fan category — a testament to Atomberg's leadership in sustainable electrical products.</p>
+        </div>
+      </div>
+
+      <!-- Award 3: Image left, description right -->
+      <div class="flex flex-col md:flex-row items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.17%E2%80%AFPM.png" alt="NITI Aayog Champions of Change 2017" class="w-full h-full object-cover object-center"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">NITI Aayog</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">Champions of Change 2017</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Selected by India's Hon'ble Prime Minister as a Champion of Change for transforming India through G2B partnership. Interaction of Prime Minister with young entrepreneurs and start-ups, 16-17 August 2017, New Delhi.</p>
+        </div>
+      </div>
+
+      <!-- Award 4: Description left, image right -->
+      <div class="flex flex-col md:flex-row-reverse items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.30%E2%80%AFPM.png" alt="Good Design Award 2022" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">Design Award</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">Good Design Award 2022</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Awarded the internationally prestigious Good Design Award for the ERICA — a revolutionary BLDC ceiling fan that redefined energy efficiency and elegant form in home appliances.</p>
+        </div>
+      </div>
+
+      <!-- Award 5: Image left, description right -->
+      <div class="flex flex-col md:flex-row items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.36%E2%80%AFPM.png" alt="LOOP Design Awards 2023" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">Design Award</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">LOOP Design Awards 2023</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Citation Winner at the LOOP Design Awards 2023 for the ARIS and ARIS STARLIGHT ceiling fans — recognized for their sustainable design approach and outstanding product aesthetic.</p>
+        </div>
+      </div>
+
+      <!-- Award 6: Description left, image right -->
+      <div class="flex flex-col md:flex-row-reverse items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.40%E2%80%AFPM.png" alt="Red dot Winner 2024" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">International Award</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">Red dot Winner Award 2024</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Awarded the globally recognized Red dot Product Design Award 2024 for ARIS CONTOUR — one of the most prestigious design honors in the world, affirming world-class engineering and aesthetics.</p>
+        </div>
+      </div>
+
+      <!-- Award 7: Image left, description right -->
+      <div class="flex flex-col md:flex-row items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.44%E2%80%AFPM.png" alt="India Design Mark Award 2024" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">National Design</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">India Design Mark Award 2024</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Received the India Design Mark — the country's highest design recognition — for ARIS CONTOUR. This award celebrates excellence in design quality, innovation, and user experience in Indian product development.</p>
+        </div>
+      </div>
+
+      <!-- Award 8: Description left, image right -->
+      <div class="flex flex-col md:flex-row-reverse items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.04.01%E2%80%AFPM.png" alt="Global CleanTech Innovation Program Award 2016" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">United Nations</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">Global CleanTech Innovation Award 2016</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Category Winner at the Global CleanTech Innovation Program, presented by the United Nations, for the Energy Efficiency category — recognizing the impact of BLDC fan technology on global clean energy goals.</p>
+        </div>
+      </div>
+
+      <!-- Award 9: Image left, description right -->
+      <div class="flex flex-col md:flex-row items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.04.05%E2%80%AFPM.png" alt="WWF Climate Solver Award 2016" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">WWF</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">Climate Solver Award 2016</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Awarded the WWF Climate Solver Award 2016 in New Delhi for the innovation of Gorilla Energy Efficient Ceiling Fans — recognized by WWF for meaningful contribution to climate action through sustainable product design.</p>
+        </div>
+      </div>
+
+      <!-- Award 10: Description left, image right -->
+      <div class="flex flex-col md:flex-row-reverse items-center gap-8 reveal">
+        <div class="w-full md:w-1/2 rounded-3xl overflow-hidden border border-hairline-soft bg-white flex items-center justify-center" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.04.08%E2%80%AFPM.png" alt="National Entrepreneurship Award 2017" class="h-full w-full object-contain p-10"/>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+          <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-2">Government of India</div>
+          <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-3 tracking-tight">National Entrepreneurship Award 2017</h3>
+          <p class="text-ink-2 text-[15px] leading-[1.75]">Awarded by the Ministry of Skill Development and Entrepreneurship for outstanding contribution to renewable energy and sustainable entrepreneurship in India — celebrating leadership in green innovation at the national level.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-[#191b23] py-14">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 mb-10">
+      <div>
+        <img src="./brand_assets/rk-logo.jpeg" alt="RK Electricals" class="h-10 w-auto object-contain mb-4 rounded-lg"/>
+        <p class="text-slate-400 text-sm leading-relaxed">Smart Solutions, Strong Relationship.<br/>Serving Bengaluru since 2004.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-5">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="index.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">Home</a></li>
+          <li><a href="products.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">Products</a></li>
+          <li><a href="about.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">About Us</a></li>
+          <li><a href="contact.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-5">Contact</h4>
+        <ul class="space-y-2.5 text-slate-400 text-sm">
+          <li class="flex gap-2"><svg class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Bellandur Gate, Sarjapur Main Road, Bengaluru</span></li>
+          <li class="flex gap-2"><svg class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>Monday - Sunday: 9:00 AM - 9:00 PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-700/60 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-slate-500 text-xs">2024 R K Electricals. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors duration-150">Privacy Policy</a>
+        <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors duration-150">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===================== FAB ===================== -->
+<!-- IMPORTANT: Replace +919886428232 with actual phone number in both href attributes below -->
+<div class="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3" id="fab-container">
+  <div class="flex flex-col items-end gap-2.5" id="fab-actions">
+    <div class="fab-action flex items-center gap-3">
+      <span class="bg-[#191b23]/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md whitespace-nowrap">WhatsApp</span>
+      <a href="https://wa.me/919886428232" target="_blank" rel="noopener noreferrer"
+         class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95"
+         style="transition:transform 0.15s cubic-bezier(0.34,1.56,0.64,1);" aria-label="WhatsApp">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+    <div class="fab-action flex items-center gap-3">
+      <span class="bg-[#191b23]/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md whitespace-nowrap">Call Us</span>
+      <a href="tel:+919886428232"
+         class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95"
+         style="transition:transform 0.15s cubic-bezier(0.34,1.56,0.64,1);" aria-label="Call Us">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </a>
+    </div>
+  </div>
+  <button id="fab-main" onclick="toggleFab()"
+          class="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-[0_4px_20px_rgba(0,77,176,0.4)] hover:shadow-[0_6px_28px_rgba(0,77,176,0.5)] relative"
+          style="transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;"
+          aria-label="Contact options">
+    <svg id="fab-icon-chat" class="w-6 h-6 fill-current absolute" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+    <svg id="fab-icon-x" class="w-5 h-5 fill-current absolute" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+</div>
+
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  // Stat counters
+  const statCounters = document.querySelectorAll('.stat-counter');
+  const statsSection = document.getElementById('about-stats-section');
+  let countersStarted = false;
+  function runCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    statCounters.forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimal || '0');
+      const duration = 1600;
+      const startTime = performance.now();
+      function tick(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = target * eased;
+        el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.floor(val)) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  if (statsSection) {
+    new IntersectionObserver(entries => { if (entries[0].isIntersecting) runCounters(); }, { threshold: 0.4 }).observe(statsSection);
+  }
+
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconHam = document.getElementById('icon-ham');
+  const iconX = document.getElementById('icon-x');
+  let menuOpen = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    iconHam.classList.toggle('hidden', menuOpen);
+    iconX.classList.toggle('hidden', !menuOpen);
+    menuBtn.setAttribute('aria-expanded', menuOpen);
+  });
+
+  document.addEventListener('click', e => {
+    if (menuOpen && !menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      iconHam.classList.remove('hidden');
+      iconX.classList.add('hidden');
+    }
+  });
+
+  let fabOpen = false;
+  const fabMain = document.getElementById('fab-main');
+  const fabActions = document.querySelectorAll('.fab-action');
+
+  function toggleFab() {
+    fabOpen = !fabOpen;
+    fabMain.classList.toggle('open', fabOpen);
+    if (fabOpen) {
+      fabActions.forEach((el, i) => { el.style.transitionDelay = `${i * 0.05}s`; el.classList.add('shown'); });
+    } else {
+      fabActions.forEach(el => { el.style.transitionDelay = '0s'; el.classList.remove('shown'); });
+    }
+  }
+
+  document.addEventListener('click', e => {
+    if (fabOpen && !document.getElementById('fab-container').contains(e.target)) {
+      fabOpen = false;
+      fabMain.classList.remove('open');
+      fabActions.forEach(el => { el.style.transitionDelay = '0s'; el.classList.remove('shown'); });
+    }
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
