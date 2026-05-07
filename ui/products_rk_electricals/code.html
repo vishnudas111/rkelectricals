@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products - RK Electricals</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary-container": "#0064e0",
+                  "on-primary-fixed-variant": "#004299",
+                  "colors.slate": "#65676B",
+                  "surface-container-high": "#e6e7f2",
+                  "on-primary-fixed": "#001944",
+                  "colors.stone": "#B0B3B8",
+                  "colors.primary-soft": "rgba(0, 100, 224, 0.15)",
+                  "colors.ink-button": "#050505",
+                  "on-secondary": "#ffffff",
+                  "colors.warning": "#FFBA00",
+                  "colors.critical-strong": "#CC0000",
+                  "primary": "#004db0",
+                  "outline": "#727786",
+                  "on-secondary-fixed": "#1c1b1b",
+                  "primary-fixed-dim": "#afc6ff",
+                  "secondary": "#5f5e5e",
+                  "secondary-container": "#e5e2e1",
+                  "surface-tint": "#0059c8",
+                  "background": "#faf8ff",
+                  "tertiary-container": "#b94500",
+                  "on-tertiary-fixed-variant": "#7e2c00",
+                  "colors.charcoal": "#4B4C4E",
+                  "surface-container-low": "#f2f3fe",
+                  "colors.hairline-soft": "#E4E6EB",
+                  "on-tertiary-container": "#ffe7df",
+                  "colors.success": "#31A24C",
+                  "outline-variant": "#c2c6d6",
+                  "colors.critical": "#F02849",
+                  "on-error": "#ffffff",
+                  "on-tertiary": "#ffffff",
+                  "on-secondary-fixed-variant": "#474646",
+                  "colors.canvas": "#FFFFFF",
+                  "surface-bright": "#faf8ff",
+                  "colors.ink-deep": "#050505",
+                  "surface-container-highest": "#e1e2ec",
+                  "colors.primary-deep": "#0143B5",
+                  "colors.hairline": "#DCDFE4",
+                  "on-tertiary-fixed": "#360f00",
+                  "on-surface-variant": "#424754",
+                  "inverse-on-surface": "#eff0fb",
+                  "tertiary": "#913400",
+                  "on-background": "#191b23",
+                  "on-primary-container": "#e6ebff",
+                  "on-surface": "#191b23",
+                  "tertiary-fixed-dim": "#ffb597",
+                  "tertiary-fixed": "#ffdbcd",
+                  "colors.primary": "#0064E0",
+                  "colors.attention": "#F7B928",
+                  "secondary-fixed-dim": "#c9c6c5",
+                  "on-secondary-container": "#656464",
+                  "colors.oculus-purple": "#A64DFF",
+                  "surface-variant": "#e1e2ec",
+                  "surface-container": "#ecedf8",
+                  "on-primary": "#ffffff",
+                  "error": "#ba1a1a",
+                  "surface": "#faf8ff",
+                  "inverse-primary": "#afc6ff",
+                  "colors.ink": "#1C1E21",
+                  "inverse-surface": "#2e3038",
+                  "primary-fixed": "#d9e2ff",
+                  "colors.steel": "#8A8D91",
+                  "surface-container-lowest": "#ffffff",
+                  "on-error-container": "#93000a",
+                  "error-container": "#ffdad6",
+                  "secondary-fixed": "#e5e2e1",
+                  "colors.surface-soft": "#F0F2F5",
+                  "surface-dim": "#d8d9e4",
+                  "colors.fb-blue": "#1877F2"
+          },
+          "borderRadius": {
+                  "DEFAULT": "1rem",
+                  "lg": "2rem",
+                  "xl": "3rem",
+                  "full": "9999px",
+                  "xxxl": "40px"
+          },
+          "spacing": {
+                  "xs": "8px",
+                  "section-lg": "80px",
+                  "md": "12px",
+                  "base": "16px",
+                  "lg": "20px",
+                  "section": "64px",
+                  "xxs": "4px",
+                  "xxl": "32px",
+                  "xl": "24px",
+                  "xxxl": "40px",
+                  "hero": "120px",
+                  "section-sm": "48px",
+                  "sm": "10px"
+          },
+          "fontFamily": {
+                  "subtitle-lg": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "hero-display": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "heading-sm": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "body-md": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "button-md": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "subtitle-md": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "body-md-bold": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "caption": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "body-sm": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "heading-md": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "body-sm-bold": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "heading-lg": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "display-lg": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "caption-bold": [
+                          "Plus Jakarta Sans"
+                  ]
+          },
+          "fontSize": {
+                  "subtitle-lg": [
+                          "18px",
+                          {
+                                  "lineHeight": "1.44",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "hero-display": [
+                          "64px",
+                          {
+                                  "lineHeight": "1.16",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "500"
+                          }
+                  ],
+                  "heading-sm": [
+                          "24px",
+                          {
+                                  "lineHeight": "1.25",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "500"
+                          }
+                  ],
+                  "body-md": [
+                          "16px",
+                          {
+                                  "lineHeight": "1.50",
+                                  "letterSpacing": "-0.16px",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "button-md": [
+                          "14px",
+                          {
+                                  "lineHeight": "1.43",
+                                  "letterSpacing": "-0.14px",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "subtitle-md": [
+                          "18px",
+                          {
+                                  "lineHeight": "1.44",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "body-md-bold": [
+                          "16px",
+                          {
+                                  "lineHeight": "1.50",
+                                  "letterSpacing": "-0.16px",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "caption": [
+                          "12px",
+                          {
+                                  "lineHeight": "1.33",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "body-sm": [
+                          "14px",
+                          {
+                                  "lineHeight": "1.43",
+                                  "letterSpacing": "-0.14px",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "heading-md": [
+                          "28px",
+                          {
+                                  "lineHeight": "1.21",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "300"
+                          }
+                  ],
+                  "body-sm-bold": [
+                          "14px",
+                          {
+                                  "lineHeight": "1.43",
+                                  "letterSpacing": "-0.14px",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "heading-lg": [
+                          "36px",
+                          {
+                                  "lineHeight": "1.28",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "500"
+                          }
+                  ],
+                  "display-lg": [
+                          "48px",
+                          {
+                                  "lineHeight": "1.17",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "500"
+                          }
+                  ],
+                  "caption-bold": [
+                          "12px",
+                          {
+                                  "lineHeight": "1.33",
+                                  "letterSpacing": "0",
+                                  "fontWeight": "700"
+                          }
+                  ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-colors.surface-soft text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="bg-colors.canvas shadow-sm sticky top-0 w-full h-16 z-50">
+<div class="flex justify-between items-center h-16 px-xxl max-w-[1280px] mx-auto">
+<div class="font-heading-sm text-heading-sm font-bold text-colors.ink-deep">RK Electricals</div>
+<div class="hidden md:flex space-x-xl">
+<a class="text-colors.slate font-normal hover:text-colors.ink-deep hover:opacity-80 transition-opacity font-button-md text-button-md" href="#">Home</a>
+<a class="text-colors.ink-deep font-bold border-b-2 border-colors.ink-deep pb-1 hover:opacity-80 transition-opacity font-button-md text-button-md" href="#">Products</a>
+<a class="text-colors.slate font-normal hover:text-colors.ink-deep hover:opacity-80 transition-opacity font-button-md text-button-md" href="#">About</a>
+<a class="text-colors.slate font-normal hover:text-colors.ink-deep hover:opacity-80 transition-opacity font-button-md text-button-md" href="#">Contact</a>
+</div>
+<div class="flex items-center space-x-lg">
+<span class="material-symbols-outlined text-colors.ink-deep cursor-pointer" data-icon="search">search</span>
+<button class="bg-colors.ink-button text-colors.canvas rounded-full px-lg py-xs font-button-md text-button-md hover:opacity-80 transition-opacity scale-95 duration-100">Shop Now</button>
+</div>
+</div>
+</nav>
+<main class="max-w-[1280px] mx-auto px-xxl py-section-lg">
+<header class="mb-section-lg text-center">
+<h1 class="font-display-lg text-display-lg text-colors.ink-deep mb-xs">Premium Electricals</h1>
+<p class="font-subtitle-md text-subtitle-md text-colors.slate max-w-2xl mx-auto">Discover our curated selection of high-precision home appliances and electrical fittings designed for modern living spaces.</p>
+</header>
+<!-- Section: Lights -->
+<section class="mb-section-lg flex flex-col md:flex-row gap-section items-center">
+<div class="w-full md:w-1/2">
+<div class="rounded-[40px] overflow-hidden aspect-[4/3] bg-colors.canvas relative group">
+<img alt="A stunning, modern pendant light fixture suspended in a minimalist white room. The light casts soft, warm shadows against a pure white canvas background. High-precision photography showcasing the metallic hardware details and sleek geometry. The overall aesthetic is clean, bright, and deeply sophisticated, emphasizing the high-end industrial design of the product within a light-mode corporate setting." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A stunning, modern pendant light fixture suspended in a minimalist white room. The light casts soft, warm shadows against a pure white canvas background. High-precision photography showcasing the metallic hardware details and sleek geometry. The overall aesthetic is clean, bright, and deeply sophisticated, emphasizing the high-end industrial design of the product within a light-mode corporate setting." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="/>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-xl">
+<div>
+<h2 class="font-heading-lg text-heading-lg text-colors.ink-deep mb-sm">Illumination &amp; Lights</h2>
+<p class="font-body-md text-body-md text-colors.slate">Elevate your spaces with our precision-engineered lighting solutions. From ambient room lighting to focused task illumination.</p>
+</div>
+<div class="space-y-base">
+<h3 class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep border-b border-colors.hairline-soft pb-xs">Featured Brands</h3>
+<ul class="space-y-sm font-body-md text-body-md text-colors.charcoal">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Philips - Smart Hue &amp; LED Panels</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Syska - Energy Efficient Bulbs</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Havells - Decorative Chandeliers</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Crompton - Outdoor &amp; Garden Lights</li>
+</ul>
+</div>
+<button class="bg-colors.primary text-colors.canvas rounded-full px-xl py-md font-button-md text-button-md hover:bg-colors.primary-deep transition-colors">View Details</button>
+</div>
+</section>
+<!-- Section: Fans -->
+<section class="mb-section-lg flex flex-col md:flex-row-reverse gap-section items-center">
+<div class="w-full md:w-1/2">
+<div class="rounded-[40px] overflow-hidden aspect-[4/3] bg-colors.canvas relative group">
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-xl">
+<div>
+<h2 class="font-heading-lg text-heading-lg text-colors.ink-deep mb-sm">Ceiling Fans</h2>
+<p class="font-body-md text-body-md text-colors.slate">High-performance aerodynamics meets modern aesthetics. Silent operation with superior air delivery for maximum comfort.</p>
+</div>
+<div class="space-y-base">
+<h3 class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep border-b border-colors.hairline-soft pb-xs">Featured Brands</h3>
+<ul class="space-y-sm font-body-md text-body-md text-colors.charcoal">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Orient - Aeroquiet Series</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Havells - Stealth BLDC</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Crompton - SilentPro</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Luminous - Signature Collection</li>
+</ul>
+</div>
+<button class="bg-colors.primary text-colors.canvas rounded-full px-xl py-md font-button-md text-button-md hover:bg-colors.primary-deep transition-colors">Read More</button>
+</div>
+</section>
+<!-- Section: Water Purifiers -->
+<section class="mb-section-lg flex flex-col md:flex-row gap-section items-center">
+<div class="w-full md:w-1/2">
+<div class="rounded-[40px] overflow-hidden aspect-[4/3] bg-colors.canvas relative group">
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-xl">
+<div>
+<h2 class="font-heading-lg text-heading-lg text-colors.ink-deep mb-sm">Water Purifiers</h2>
+<p class="font-body-md text-body-md text-colors.slate">Advanced RO and UV filtration systems ensuring every drop is safe, clean, and fortified with essential minerals.</p>
+</div>
+<div class="space-y-base">
+<h3 class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep border-b border-colors.hairline-soft pb-xs">Featured Brands</h3>
+<ul class="space-y-sm font-body-md text-body-md text-colors.charcoal">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Kent - RO + UV + UF</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Aquaguard - Aura Series</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Pureit - Copper+ Mineral RO</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Livpure - Smart Touch</li>
+</ul>
+</div>
+<button class="bg-colors.primary text-colors.canvas rounded-full px-xl py-md font-button-md text-button-md hover:bg-colors.primary-deep transition-colors">View Details</button>
+</div>
+</section>
+<!-- Section: Chimneys -->
+<section class="mb-section-lg flex flex-col md:flex-row-reverse gap-section items-center">
+<div class="w-full md:w-1/2">
+<div class="rounded-[40px] overflow-hidden aspect-[4/3] bg-colors.canvas relative group">
+<img alt="A high-end, contemporary kitchen chimney in brushed stainless steel mounted against a pristine white kitchen wall. The design is sleek and minimalist, with subtle LED touch controls visible on the front panel. The photography is sharp and professional, emphasizing the modern aesthetic and high-performance engineering in a light-mode architectural space." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="/>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-xl">
+<div>
+<h2 class="font-heading-lg text-heading-lg text-colors.ink-deep mb-sm">Chimneys</h2>
+<p class="font-body-md text-body-md text-colors.slate">Keep your kitchen fresh and smoke-free with our powerful, low-noise suction chimneys. Designed for efficiency and style.</p>
+</div>
+<div class="space-y-base">
+<h3 class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep border-b border-colors.hairline-soft pb-xs">Featured Brands</h3>
+<ul class="space-y-sm font-body-md text-body-md text-colors.charcoal">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Faber - Italian Excellence</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Hindware - Smart Cleantech</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Glen - Classic European Designs</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-colors.primary text-sm" data-icon="check_circle">check_circle</span> Elica - Intelligent Extraction</li>
+</ul>
+</div>
+<button class="bg-colors.primary text-colors.canvas rounded-full px-xl py-md font-button-md text-button-md hover:bg-colors.primary-deep transition-colors">View Details</button>
+</div>
+</section></main>
+<!-- Footer -->
+<footer class="bg-colors.canvas border-t border-colors.hairline-soft w-full py-section">
+<div class="max-w-[1280px] mx-auto px-xxl flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="font-heading-sm text-heading-sm font-bold text-colors.ink-deep">RK Electricals</div>
+<div class="font-body-sm text-body-sm text-colors.slate">© 2024 RK Electricals. All rights reserved.</div>
+<div class="flex space-x-lg font-body-sm text-body-sm">
+<a class="text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Privacy Policy</a>
+<a class="text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Terms of Service</a>
+<a class="text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Warranty</a>
+<a class="text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

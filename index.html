@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RK Electricals - Bengaluru's Trusted Electrical Store Since 2004</title>
+  <meta name="description" content="R K Electricals at Bellandur Gate, Sarjapur Main Road, Bengaluru. 20+ years of trusted electrical sales and repair. Open 9AM-9PM daily."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#004db0',
+            'primary-dark': '#003a87',
+            'primary-mid': '#0064E0',
+            'primary-soft': 'rgba(0,100,224,0.10)',
+            'primary-50': '#EFF4FF',
+            'primary-100': '#DBEAFE',
+            canvas: '#FFFFFF',
+            surface: '#faf8ff',
+            'surface-low': '#f2f3fe',
+            ink: '#191b23',
+            'ink-2': '#424754',
+            'ink-3': '#65676B',
+            hairline: '#DCDFE4',
+            'hairline-soft': '#E4E6EB',
+          },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          borderRadius: { '2xl': '1rem', '3xl': '1.5rem', '4xl': '2rem', 'full': '9999px' },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* --- Brand slider --- */
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-track { animation: ticker 45s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    /* --- FAB expand --- */
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.8); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .fab-action {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.8);
+      transition: opacity 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .fab-action.shown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .fab-action:nth-child(1) { transition-delay: 0.04s; }
+    .fab-action:nth-child(2) { transition-delay: 0.08s; }
+
+    /* --- FAB rotate --- */
+    #fab-main svg { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s; }
+    #fab-main.open #fab-icon-chat { transform: rotate(90deg) scale(0); opacity: 0; }
+    #fab-main.open #fab-icon-x    { transform: rotate(0deg) scale(1); opacity: 1; }
+    #fab-main:not(.open) #fab-icon-chat { transform: rotate(0deg) scale(1); opacity: 1; }
+    #fab-main:not(.open) #fab-icon-x    { transform: rotate(-90deg) scale(0); opacity: 0; }
+
+    /* --- Scroll reveal --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* --- Stat counter --- */
+    .stat-num { font-variant-numeric: tabular-nums; }
+
+    /* Grain overlay on hero */
+    .grain::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Mobile menu transition */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    #mobile-menu.open { max-height: 400px; }
+  </style>
+</head>
+<body class="bg-surface font-sans text-ink antialiased">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-hairline-soft">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
+        <img src="./brand_assets/rk-logo.jpeg" alt="RK Electricals" class="h-10 w-auto object-contain"/>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-semibold text-primary relative after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full">Home</a>
+        <a href="products.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Products</a>
+        <a href="about.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">About</a>
+        <a href="contact.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Contact</a>
+      </div>
+
+      <!-- CTA + hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-flex items-center gap-1.5 bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 select-none">
+          Shop Now
+        </a>
+        <button id="menu-btn" class="md:hidden p-2 rounded-lg text-ink-2 hover:bg-surface-low active:bg-surface-low transition-colors duration-150" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="icon-ham" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+          </svg>
+          <svg id="icon-x" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-white border-t border-hairline-soft">
+    <div class="px-4 pt-3 pb-5 flex flex-col gap-1">
+      <a href="index.html" class="px-3 py-2.5 text-sm font-semibold text-primary bg-primary-50 rounded-lg">Home</a>
+      <a href="products.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Products</a>
+      <a href="about.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">About</a>
+      <a href="contact.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Contact</a>
+      <a href="contact.html" class="mt-2 py-3 text-sm font-bold bg-primary text-white rounded-full text-center active:scale-95 transition-transform duration-150">Shop Now</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===================== HERO ===================== -->
+<section class="relative bg-white overflow-hidden">
+  <!-- Subtle radial gradient background -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div style="position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:radial-gradient(ellipse at center,rgba(0,100,224,0.06) 0%,transparent 70%);"></div>
+    <div style="position:absolute;bottom:-30%;left:-5%;width:50%;height:100%;background:radial-gradient(ellipse at center,rgba(0,77,176,0.04) 0%,transparent 70%);"></div>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 lg:py-28">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+
+      <!-- Left: copy -->
+      <div class="flex-1 text-center lg:text-left">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-primary-50 text-primary text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 reveal">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+          Trusted Since 2004
+        </div>
+
+        <h1 class="text-[2.6rem] sm:text-5xl md:text-[3.5rem] font-extrabold text-ink leading-[1.1] tracking-tight mb-5 reveal reveal-delay-1">
+          Bengaluru's Most<br/>Trusted <span class="text-primary-mid">Electrical</span><br/>Store
+        </h1>
+
+        <p class="text-base sm:text-lg text-ink-2 leading-relaxed mb-8 max-w-md mx-auto lg:mx-0 reveal reveal-delay-2">
+          Your one-stop shop for premium electrical materials, hardware, and repair services. Expert guidance with fair, honest pricing at Sarjapur Main Road.
+        </p>
+
+        <div class="flex flex-wrap gap-3 justify-center lg:justify-start reveal reveal-delay-3">
+          <a href="about.html"
+             class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-7 py-3.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 select-none shadow-[0_4px_14px_rgba(0,77,176,0.35)]">
+            About Us
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="products.html"
+             class="inline-flex items-center gap-2 border-2 border-hairline text-ink font-bold text-sm px-7 py-3.5 rounded-full hover:border-primary hover:text-primary transition-colors duration-150 active:scale-95 select-none">
+            View Products
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: visual -->
+      <div class="flex-1 w-full max-w-md lg:max-w-none reveal reveal-delay-2">
+        <div class="relative rounded-4xl overflow-hidden bg-white border border-hairline-soft" style="aspect-ratio:5/4;">
+          <!-- RK Logo filling the container -->
+          <div class="absolute inset-0 flex items-center justify-center" style="padding:2.5rem 3rem 5.5rem;">
+            <img src="./brand_assets/rk-logo.jpeg" alt="RK Electricals" class="w-full h-full object-contain"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== HIGHLIGHTS BAR ===================== -->
+<section id="stats-section" class="bg-primary py-10 md:py-14">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-3 gap-6 md:gap-8">
+
+      <div class="text-center">
+        <div class="text-3xl md:text-4xl font-extrabold text-white mb-1">
+          <span class="stat-counter" data-target="20" data-suffix="+">0+</span>
+        </div>
+        <div class="text-xs md:text-sm text-blue-200 font-medium">Years of Excellence</div>
+      </div>
+
+      <div class="text-center">
+        <div class="text-3xl md:text-4xl font-extrabold text-white mb-1 flex items-baseline justify-center gap-0.5">
+          <span class="stat-counter" data-target="4.9" data-decimal="1">0.0</span>
+          <svg class="w-5 h-5 text-yellow-300 fill-current mb-0.5" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+        </div>
+        <div class="text-xs md:text-sm text-blue-200 font-medium">Google Rating</div>
+      </div>
+
+      <div class="text-center">
+        <div class="text-3xl md:text-4xl font-extrabold text-white mb-1">
+          <span class="stat-counter" data-target="1000" data-suffix="+">0+</span>
+        </div>
+        <div class="text-xs md:text-sm text-blue-200 font-medium">Happy Customers</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== ABOUT INTRO ===================== -->
+<section class="py-20 md:py-28 bg-surface">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+      <!-- Image -->
+      <div class="flex-1 w-full max-w-md lg:max-w-none reveal">
+        <div class="relative rounded-4xl overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="./brand_assets/awards/Screenshot%202026-05-06%20at%208.03.06%E2%80%AFPM.png" alt="National Energy Conservation Awards 2024" class="absolute inset-0 w-full h-full object-cover"/>
+          <!-- Gradient overlay -->
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top, rgba(0,77,176,0.55) 0%, transparent 55%);"></div>
+          <!-- Badge -->
+          <div class="absolute top-5 left-5 bg-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg">
+            Since 2004
+          </div>
+          <!-- Caption -->
+          <div class="absolute bottom-5 left-5 right-5">
+            <div class="text-xs font-semibold text-white">National Energy Conservation Awards 2024</div>
+            <div class="text-xs mt-0.5" style="color:rgba(255,255,255,0.75);">Vigyan Bhawan, New Delhi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="flex-1 reveal reveal-delay-1">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-4">About Us</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-ink leading-tight mb-5 tracking-tight">
+          Over Two Decades of Trusted Service
+        </h2>
+        <p class="text-ink-2 leading-[1.75] mb-5 text-[15px]">
+          Since 2004, R K Electricals has been Bengaluru's cornerstone for reliable electrical solutions. Located at Bellandur Gate on Sarjapur Main Road, near Reliance Digital, we've built our reputation on expert guidance, fair pricing, and a solution-first approach.
+        </p>
+        <p class="text-ink-2 leading-[1.75] mb-8 text-[15px]">
+          Whether you need premium electrical materials, hardware components, or specialized repair services, our knowledgeable team is committed to finding the right fix - not just making a sale. Open every single day, 9 AM to 9 PM.
+        </p>
+
+        <!-- Mini stats -->
+        <div class="flex gap-8 mb-8">
+          <div>
+            <div class="text-2xl font-extrabold text-primary">20+</div>
+            <div class="text-xs text-ink-3 font-medium mt-0.5">Years serving<br/>Bengaluru</div>
+          </div>
+          <div class="w-px bg-hairline-soft"></div>
+          <div>
+            <div class="text-2xl font-extrabold text-primary">4.9</div>
+            <div class="text-xs text-ink-3 font-medium mt-0.5">Star rating on<br/>Google Maps</div>
+          </div>
+          <div class="w-px bg-hairline-soft"></div>
+          <div>
+            <div class="text-2xl font-extrabold text-primary">1000+</div>
+            <div class="text-xs text-ink-3 font-medium mt-0.5">Satisfied<br/>customers</div>
+          </div>
+        </div>
+
+        <a href="about.html"
+           class="inline-flex items-center gap-2 text-primary font-bold text-sm group">
+          Read Our Full Story
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== ESTEEMED CLIENTS ===================== -->
+<section class="py-14 bg-white border-y border-hairline-soft">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center mb-10 reveal">
+    <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Trusted By</div>
+    <h2 class="text-2xl md:text-3xl font-extrabold text-ink">Our Esteemed Clients</h2>
+  </div>
+
+  <div class="relative overflow-hidden">
+    <div class="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style="background:linear-gradient(to right,white,transparent);"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style="background:linear-gradient(to left,white,transparent);"></div>
+
+    <div class="ticker-track flex items-center gap-0 w-max">
+      <!-- Set A -->
+      <div class="flex items-center gap-5 px-2.5">
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.18%E2%80%AFPM.png" alt="Tata" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.22%E2%80%AFPM.png" alt="ITC Limited" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.27%E2%80%AFPM.png" alt="Aditya Birla Group" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.31%E2%80%AFPM.png" alt="PWD" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.34%E2%80%AFPM.png" alt="Coats" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.37%E2%80%AFPM.png" alt="Infosys" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.39%E2%80%AFPM.png" alt="IIIT Hyderabad" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.41%E2%80%AFPM.png" alt="Club Mahindra" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.45%E2%80%AFPM.png" alt="IIT Bombay" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.47%E2%80%AFPM.png" alt="Raymond" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.49%E2%80%AFPM.png" alt="Hindware" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.52%E2%80%AFPM.png" alt="Delhi Metro" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.55%E2%80%AFPM.png" alt="Canteen Stores Department" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.57%E2%80%AFPM.png" alt="Delhi Police" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.00%E2%80%AFPM.png" alt="CPWD" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.02%E2%80%AFPM.png" alt="IIIT Vadodara" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.06%E2%80%AFPM.png" alt="Isha Foundation" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.25%E2%80%AFPM.png" alt="Indian Railways" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.52.21%E2%80%AFPM.png" alt="IDFC" class="h-full w-full object-contain"/></div>
+      </div>
+      <!-- Set B (duplicate for seamless loop) -->
+      <div class="flex items-center gap-5 px-2.5">
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.18%E2%80%AFPM.png" alt="Tata" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.22%E2%80%AFPM.png" alt="ITC Limited" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.27%E2%80%AFPM.png" alt="Aditya Birla Group" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.31%E2%80%AFPM.png" alt="PWD" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.34%E2%80%AFPM.png" alt="Coats" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.37%E2%80%AFPM.png" alt="Infosys" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.39%E2%80%AFPM.png" alt="IIIT Hyderabad" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.41%E2%80%AFPM.png" alt="Club Mahindra" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.45%E2%80%AFPM.png" alt="IIT Bombay" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.47%E2%80%AFPM.png" alt="Raymond" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.49%E2%80%AFPM.png" alt="Hindware" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.52%E2%80%AFPM.png" alt="Delhi Metro" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.55%E2%80%AFPM.png" alt="Canteen Stores Department" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.49.57%E2%80%AFPM.png" alt="Delhi Police" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.00%E2%80%AFPM.png" alt="CPWD" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.02%E2%80%AFPM.png" alt="IIIT Vadodara" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.06%E2%80%AFPM.png" alt="Isha Foundation" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.50.25%E2%80%AFPM.png" alt="Indian Railways" class="h-full w-full object-contain"/></div>
+        <div class="flex-shrink-0 flex items-center justify-center h-20 w-40 rounded-xl border border-hairline-soft bg-white overflow-hidden p-3"><img src="./brand_assets/clients/Screenshot%202026-05-06%20at%204.52.21%E2%80%AFPM.png" alt="IDFC" class="h-full w-full object-contain"/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="py-20 md:py-28 bg-surface">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- Header -->
+    <div class="text-center mb-12 reveal">
+      <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Customer Reviews</div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-ink mb-4 tracking-tight">What Our Customers Say</h2>
+      <div class="inline-flex items-center gap-1.5">
+        <div class="flex text-yellow-400">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+        </div>
+        <span class="text-sm font-bold text-ink ml-1">4.9 on Google</span>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Review 1 -->
+      <div class="bg-white rounded-3xl p-7 border border-hairline-soft hover:shadow-[0_8px_30px_rgba(0,77,176,0.08)] transition-shadow duration-300 reveal">
+        <!-- Quote mark -->
+        <div class="w-8 h-8 rounded-lg bg-primary-50 flex items-center justify-center mb-4 flex-shrink-0">
+          <svg class="w-4 h-4 text-primary fill-current" viewBox="0 0 24 24"><path d="M10 7L6 17H3l4-10h3zM19 7l-4 10h-3l4-10h3z"/></svg>
+        </div>
+        <div class="flex text-yellow-400 gap-0.5 mb-4">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+        </div>
+        <p class="text-ink-2 text-sm leading-[1.75] mb-6">
+          I'm so impressed with the exceptional service I received! They truly understand customer needs and offer the best recommendations. The warranty process was completely hassle-free, which made everything so much easier. I felt genuinely taken care of throughout the entire experience.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-hairline-soft">
+          <div class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center font-bold text-primary text-xs flex-shrink-0">BD</div>
+          <div>
+            <div class="font-semibold text-ink text-sm">Basheer D</div>
+            <div class="text-xs text-ink-3 mt-0.5">Verified Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="bg-white rounded-3xl p-7 border border-hairline-soft hover:shadow-[0_8px_30px_rgba(0,77,176,0.08)] transition-shadow duration-300 reveal reveal-delay-1">
+        <div class="text-4xl font-extrabold text-primary-100 leading-none mb-4 select-none">"</div>
+        <div class="flex text-yellow-400 gap-0.5 mb-4">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+        </div>
+        <p class="text-ink-2 text-sm leading-[1.75] mb-6">
+          Excellent shop for getting all electrical equipments. Very good quality of products sold at good prices. Post service inquiries and issues if occur get addressed without any hassles and usually no charge is levied to the customer for the fixes.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-hairline-soft">
+          <div class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center font-bold text-primary text-xs flex-shrink-0">JP</div>
+          <div>
+            <div class="font-semibold text-ink text-sm">Janmejaya Panda</div>
+            <div class="text-xs text-ink-3 mt-0.5">Verified Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="bg-white rounded-3xl p-7 border border-hairline-soft hover:shadow-[0_8px_30px_rgba(0,77,176,0.08)] transition-shadow duration-300 reveal reveal-delay-2">
+        <div class="text-4xl font-extrabold text-primary-100 leading-none mb-4 select-none">"</div>
+        <div class="flex text-yellow-400 gap-0.5 mb-4">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+        </div>
+        <p class="text-ink-2 text-sm leading-[1.75] mb-6">
+          Been shopping here for last 8 years or so. Good range and good prices and good after sales service. I highly recommend.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-hairline-soft">
+          <div class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center font-bold text-primary text-xs flex-shrink-0">AP</div>
+          <div>
+            <div class="font-semibold text-ink text-sm">Atul Poddar</div>
+            <div class="text-xs text-ink-3 mt-0.5">8+ Year Customer</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== VISIT US CTA ===================== -->
+<section class="py-20 bg-primary relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div style="position:absolute;top:-40%;right:-15%;width:70%;height:160%;background:radial-gradient(ellipse,rgba(255,255,255,0.07) 0%,transparent 65%);"></div>
+  </div>
+  <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center reveal">
+    <div class="text-xs font-bold text-blue-200 uppercase tracking-[0.15em] mb-4">Find Us</div>
+    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-5 tracking-tight">Visit Us Today</h2>
+    <p class="text-blue-100 text-base md:text-lg leading-relaxed mb-8">
+      Bellandur Gate, Sarjapur Main Road, Bengaluru<br/>
+      Near Reliance Digital<br/>
+      <span class="font-semibold text-white">Open Daily: 9:00 AM to 9:00 PM</span>
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="contact.html"
+         class="inline-flex items-center gap-2 bg-white text-primary font-bold text-sm px-7 py-3.5 rounded-full hover:bg-primary-50 transition-colors duration-150 active:scale-95 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
+        Get Directions
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </a>
+      <a href="contact.html"
+         class="inline-flex items-center gap-2 border-2 border-white/40 text-white font-bold text-sm px-7 py-3.5 rounded-full hover:border-white transition-colors duration-150 active:scale-95">
+        Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-[#191b23] py-14">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <img src="./brand_assets/rk-logo.jpeg" alt="RK Electricals" class="h-10 w-auto object-contain mb-4 rounded-lg"/>
+        <p class="text-slate-400 text-sm leading-relaxed">Smart Solutions, Strong Relationship.<br/>Serving Bengaluru since 2004.</p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-5">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="index.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">Home</a></li>
+          <li><a href="products.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">Products</a></li>
+          <li><a href="about.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">About Us</a></li>
+          <li><a href="contact.html" class="text-slate-400 text-sm hover:text-white transition-colors duration-150">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact info -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-5">Contact</h4>
+        <ul class="space-y-2.5 text-slate-400 text-sm">
+          <li class="flex gap-2">
+            <svg class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>Bellandur Gate, Sarjapur Main Road, Bengaluru</span>
+          </li>
+          <li class="flex gap-2">
+            <svg class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            <span>Monday - Sunday: 9:00 AM - 9:00 PM</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-slate-700/60 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-slate-500 text-xs">2024 R K Electricals. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors duration-150">Privacy Policy</a>
+        <a href="#" class="text-slate-500 text-xs hover:text-slate-300 transition-colors duration-150">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===================== FAB ===================== -->
+<!-- IMPORTANT: Replace +919886428232 with actual phone number in both href attributes below -->
+<div class="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3" id="fab-container">
+
+  <!-- Action buttons (shown on open) -->
+  <div class="flex flex-col items-end gap-2.5" id="fab-actions">
+
+    <!-- WhatsApp -->
+    <div class="fab-action flex items-center gap-3">
+      <span class="bg-[#191b23]/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md whitespace-nowrap">WhatsApp</span>
+      <a href="https://wa.me/919886428232" target="_blank" rel="noopener noreferrer"
+         class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95"
+         style="transition:transform 0.15s cubic-bezier(0.34,1.56,0.64,1);"
+         aria-label="WhatsApp">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Phone -->
+    <div class="fab-action flex items-center gap-3">
+      <span class="bg-[#191b23]/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md whitespace-nowrap">Call Us</span>
+      <a href="tel:+919886428232"
+         class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95"
+         style="transition:transform 0.15s cubic-bezier(0.34,1.56,0.64,1);"
+         aria-label="Call Us">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Main FAB -->
+  <button id="fab-main"
+          onclick="toggleFab()"
+          class="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-[0_4px_20px_rgba(0,77,176,0.4)] hover:shadow-[0_6px_28px_rgba(0,77,176,0.5)] relative"
+          style="transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;"
+          aria-label="Contact options">
+    <!-- Chat icon -->
+    <svg id="fab-icon-chat" class="w-6 h-6 fill-current absolute" viewBox="0 0 24 24">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+    </svg>
+    <!-- X icon -->
+    <svg id="fab-icon-x" class="w-5 h-5 fill-current absolute" viewBox="0 0 24 24">
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </svg>
+  </button>
+</div>
+
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  // Mobile nav
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconHam = document.getElementById('icon-ham');
+  const iconX = document.getElementById('icon-x');
+  let menuOpen = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    iconHam.classList.toggle('hidden', menuOpen);
+    iconX.classList.toggle('hidden', !menuOpen);
+    menuBtn.setAttribute('aria-expanded', menuOpen);
+  });
+
+  // Close menu on outside click
+  document.addEventListener('click', e => {
+    if (menuOpen && !menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      iconHam.classList.remove('hidden');
+      iconX.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', false);
+    }
+  });
+
+  // FAB
+  let fabOpen = false;
+  const fabMain = document.getElementById('fab-main');
+  const fabActions = document.querySelectorAll('.fab-action');
+
+  function toggleFab() {
+    fabOpen = !fabOpen;
+    fabMain.classList.toggle('open', fabOpen);
+
+    if (fabOpen) {
+      fabActions.forEach((el, i) => {
+        el.style.transitionDelay = `${i * 0.05}s`;
+        el.classList.add('shown');
+      });
+    } else {
+      fabActions.forEach(el => {
+        el.style.transitionDelay = '0s';
+        el.classList.remove('shown');
+      });
+    }
+  }
+
+  // Stat counters
+  const statCounters = document.querySelectorAll('.stat-counter');
+  const statsSection = document.getElementById('stats-section');
+  let countersStarted = false;
+  function runCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    statCounters.forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimal || '0');
+      const duration = 1600;
+      const startTime = performance.now();
+      function tick(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = target * eased;
+        el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.floor(val)) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  if (statsSection) {
+    new IntersectionObserver(entries => { if (entries[0].isIntersecting) runCounters(); }, { threshold: 0.4 }).observe(statsSection);
+  }
+
+  // Close FAB on outside click
+  document.addEventListener('click', e => {
+    if (fabOpen && !document.getElementById('fab-container').contains(e.target)) {
+      fabOpen = false;
+      fabMain.classList.remove('open');
+      fabActions.forEach(el => {
+        el.style.transitionDelay = '0s';
+        el.classList.remove('shown');
+      });
+    }
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>

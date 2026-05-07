@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | RK Electricals</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-container": "#0064e0",
+                "on-primary-fixed-variant": "#004299",
+                "colors.slate": "#65676B",
+                "surface-container-high": "#e6e7f2",
+                "on-primary-fixed": "#001944",
+                "colors.stone": "#B0B3B8",
+                "colors.primary-soft": "rgba(0, 100, 224, 0.15)",
+                "colors.ink-button": "#050505",
+                "on-secondary": "#ffffff",
+                "colors.warning": "#FFBA00",
+                "colors.critical-strong": "#CC0000",
+                "primary": "#004db0",
+                "outline": "#727786",
+                "on-secondary-fixed": "#1c1b1b",
+                "primary-fixed-dim": "#afc6ff",
+                "secondary": "#5f5e5e",
+                "secondary-container": "#e5e2e1",
+                "surface-tint": "#0059c8",
+                "background": "#faf8ff",
+                "tertiary-container": "#b94500",
+                "on-tertiary-fixed-variant": "#7e2c00",
+                "colors.charcoal": "#4B4C4E",
+                "surface-container-low": "#f2f3fe",
+                "colors.hairline-soft": "#E4E6EB",
+                "on-tertiary-container": "#ffe7df",
+                "colors.success": "#31A24C",
+                "outline-variant": "#c2c6d6",
+                "colors.critical": "#F02849",
+                "on-error": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed-variant": "#474646",
+                "colors.canvas": "#FFFFFF",
+                "surface-bright": "#faf8ff",
+                "colors.ink-deep": "#050505",
+                "surface-container-highest": "#e1e2ec",
+                "colors.primary-deep": "#0143B5",
+                "colors.hairline": "#DCDFE4",
+                "on-tertiary-fixed": "#360f00",
+                "on-surface-variant": "#424754",
+                "inverse-on-surface": "#eff0fb",
+                "tertiary": "#913400",
+                "on-background": "#191b23",
+                "on-primary-container": "#e6ebff",
+                "on-surface": "#191b23",
+                "tertiary-fixed-dim": "#ffb597",
+                "tertiary-fixed": "#ffdbcd",
+                "colors.primary": "#0064E0",
+                "colors.attention": "#F7B928",
+                "secondary-fixed-dim": "#c9c6c5",
+                "on-secondary-container": "#656464",
+                "colors.oculus-purple": "#A64DFF",
+                "surface-variant": "#e1e2ec",
+                "surface-container": "#ecedf8",
+                "on-primary": "#ffffff",
+                "error": "#ba1a1a",
+                "surface": "#faf8ff",
+                "inverse-primary": "#afc6ff",
+                "colors.ink": "#1C1E21",
+                "inverse-surface": "#2e3038",
+                "primary-fixed": "#d9e2ff",
+                "colors.steel": "#8A8D91",
+                "surface-container-lowest": "#ffffff",
+                "on-error-container": "#93000a",
+                "error-container": "#ffdad6",
+                "secondary-fixed": "#e5e2e1",
+                "colors.surface-soft": "#F0F2F5",
+                "surface-dim": "#d8d9e4",
+                "colors.fb-blue": "#1877F2"
+        },
+        "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xs": "8px",
+                "section-lg": "80px",
+                "md": "12px",
+                "base": "16px",
+                "lg": "20px",
+                "section": "64px",
+                "xxs": "4px",
+                "xxl": "32px",
+                "xl": "24px",
+                "xxxl": "40px",
+                "hero": "120px",
+                "section-sm": "48px",
+                "sm": "10px"
+        },
+        "fontFamily": {
+                "subtitle-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "hero-display": [
+                        "Plus Jakarta Sans"
+                ],
+                "heading-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "button-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "subtitle-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-md-bold": [
+                        "Plus Jakarta Sans"
+                ],
+                "caption": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "heading-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-sm-bold": [
+                        "Plus Jakarta Sans"
+                ],
+                "heading-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "display-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "caption-bold": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "subtitle-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.44",
+                                "letterSpacing": "0",
+                                "fontWeight": "700"
+                        }
+                ],
+                "hero-display": [
+                        "64px",
+                        {
+                                "lineHeight": "1.16",
+                                "letterSpacing": "0",
+                                "fontWeight": "500"
+                        }
+                ],
+                "heading-sm": [
+                        "24px",
+                        {
+                                "lineHeight": "1.25",
+                                "letterSpacing": "0",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.50",
+                                "letterSpacing": "-0.16px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "button-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1.43",
+                                "letterSpacing": "-0.14px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "subtitle-md": [
+                        "18px",
+                        {
+                                "lineHeight": "1.44",
+                                "letterSpacing": "0",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md-bold": [
+                        "16px",
+                        {
+                                "lineHeight": "1.50",
+                                "letterSpacing": "-0.16px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "caption": [
+                        "12px",
+                        {
+                                "lineHeight": "1.33",
+                                "letterSpacing": "0",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.43",
+                                "letterSpacing": "-0.14px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "heading-md": [
+                        "28px",
+                        {
+                                "lineHeight": "1.21",
+                                "letterSpacing": "0",
+                                "fontWeight": "300"
+                        }
+                ],
+                "body-sm-bold": [
+                        "14px",
+                        {
+                                "lineHeight": "1.43",
+                                "letterSpacing": "-0.14px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "heading-lg": [
+                        "36px",
+                        {
+                                "lineHeight": "1.28",
+                                "letterSpacing": "0",
+                                "fontWeight": "500"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "1.17",
+                                "letterSpacing": "0",
+                                "fontWeight": "500"
+                        }
+                ],
+                "caption-bold": [
+                        "12px",
+                        {
+                                "lineHeight": "1.33",
+                                "letterSpacing": "0",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md selection:bg-colors.primary-soft selection:text-colors.primary-deep">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full h-16 z-50 bg-colors.canvas shadow-sm">
+<div class="flex justify-between items-center h-16 px-xxl max-w-[1280px] mx-auto">
+<div class="font-heading-sm text-heading-sm font-bold text-colors.ink-deep tracking-tight">
+        RK Electricals
+      </div>
+<div class="hidden md:flex items-center space-x-xl">
+<a class="text-colors.slate font-normal hover:text-colors.ink-deep transition-colors font-body-md text-body-md" href="#">Home</a>
+<a class="text-colors.slate font-normal hover:text-colors.ink-deep transition-colors font-body-md text-body-md" href="#">Products</a>
+<a class="text-colors.ink-deep font-bold border-b-2 border-colors.ink-deep pb-1 font-body-md text-body-md" href="#">About</a>
+<a class="text-colors.slate font-normal hover:text-colors.ink-deep transition-colors font-body-md text-body-md" href="#">Contact</a>
+</div>
+<div class="flex items-center space-x-base">
+<button class="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-colors.surface-soft text-colors.ink hover:bg-colors.hairline-soft transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button class="bg-colors.ink-button text-colors.canvas font-button-md text-button-md rounded-full px-xl py-sm hover:opacity-80 transition-opacity active:scale-95 duration-100">
+          Shop Now
+        </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="w-full max-w-[1280px] mx-auto px-xxl pt-hero pb-section-lg flex flex-col md:flex-row items-center gap-xxxl">
+<div class="w-full flex flex-col gap-xl text-center mx-auto max-w-4xl">
+<h1 class="font-hero-display text-hero-display text-colors.ink-deep tracking-tight">
+        Over Two Decades of <br/>Trusted Service
+      </h1>
+<p class="font-subtitle-md text-subtitle-md text-colors.slate max-w-2xl mx-auto">
+        RK Electricals has been the cornerstone of reliable hardware and electrical merchandising for over 20 years. We combine deep industry expertise with a modern, high-precision approach to deliver unparalleled quality and service to professionals and homeowners alike.
+      </p>
+</div>
+</section>
+<!-- Our Journey Narrative & Image -->
+<section class="w-full max-w-[1280px] mx-auto px-xxl py-section flex flex-col items-center gap-xxxl">
+<div class="w-full flex flex-col items-center text-center gap-xl max-w-4xl mx-auto">
+<h2 class="font-heading-lg text-heading-lg text-colors.ink-deep font-medium">Our Journey</h2>
+<div class="font-body-md text-body-md text-colors.slate space-y-base text-center">
+<p>
+          What started as a modest storefront in 2004 has evolved into a leading regional merchandiser of premium electrical components. Our journey is defined by a relentless pursuit of quality and a deep understanding of our customers' needs.
+        </p>
+<p>
+          We've weathered industry shifts and technological advancements by remaining true to our core principle: providing exceptional hardware backed by knowledgeable, human-centric support. Today, we stand as a testament to the power of combining traditional reliability with modern merchandising efficiency.
+        </p>
+</div>
+<button class="mt-base bg-transparent border-2 border-colors.ink-deep text-colors.ink-deep font-button-md text-button-md rounded-full px-xl py-sm hover:bg-colors.surface-soft transition-colors mx-auto">
+        Read the Full Story
+      </button>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="w-full bg-colors.surface-soft py-section-lg mt-section">
+<div class="max-w-[1280px] mx-auto px-xxl">
+<div class="text-center mb-xxxl">
+<h2 class="font-heading-md text-heading-md text-colors.ink-deep">Discover RK Electricals</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<div class="bg-colors.canvas rounded-[2rem] p-xxl border border-colors.hairline-soft flex flex-col items-center justify-center text-center gap-md">
+<span class="font-display-lg text-display-lg text-colors.primary tracking-tight">20+</span>
+<span class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep">Years</span>
+<p class="font-body-sm text-body-sm text-colors.slate">Of industry-leading experience and reliable service.</p>
+</div>
+<div class="bg-colors.canvas rounded-[2rem] p-xxl border border-colors.hairline-soft flex flex-col items-center justify-center text-center gap-md">
+<span class="font-display-lg text-display-lg text-colors.primary tracking-tight">15+</span>
+<span class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep">Team Members</span>
+<p class="font-body-sm text-body-sm text-colors.slate">Dedicated professionals supporting your projects.</p>
+</div>
+<div class="bg-colors.canvas rounded-[2rem] p-xxl border border-colors.hairline-soft flex flex-col items-center justify-center text-center gap-md">
+<span class="font-display-lg text-display-lg text-colors.primary tracking-tight">1,000+</span>
+<span class="font-subtitle-lg text-subtitle-lg text-colors.ink-deep">Customers</span>
+<p class="font-body-sm text-body-sm text-colors.slate">Trusting us for their critical electrical needs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission & Goals -->
+<section class="w-full max-w-[1280px] mx-auto px-xxl py-section-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Mission Card -->
+<div class="bg-colors.canvas rounded-[3rem] p-[40px] border border-colors.hairline-soft flex flex-col gap-lg">
+<div class="w-14 h-14 rounded-full bg-colors.primary-soft flex items-center justify-center text-colors.primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<h3 class="font-heading-sm text-heading-sm text-colors.ink-deep">Our Mission</h3>
+<p class="font-body-md text-body-md text-colors.slate">
+          To empower professionals and DIYers with uncompromising quality in electrical hardware. We strive to be the most reliable link in your supply chain, ensuring safety, efficiency, and excellence in every project through meticulous product selection and expert guidance.
+        </p>
+</div>
+<!-- Goals Card -->
+<div class="bg-colors.canvas rounded-[3rem] p-[40px] border border-colors.hairline-soft flex flex-col gap-lg">
+<div class="w-14 h-14 rounded-full bg-colors.surface-container-high flex items-center justify-center text-colors.ink-deep">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">flag</span>
+</div>
+<h3 class="font-heading-sm text-heading-sm text-colors.ink-deep">Our Goals</h3>
+<ul class="font-body-md text-body-md text-colors.slate space-y-md">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-colors.primary text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+             Expand our sustainable and energy-efficient product lines by 40% next year.
+          </li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-colors.primary text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+             Maintain a 99.9% order accuracy and fulfillment rate for commercial partners.
+          </li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-colors.primary text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+             Launch our digital configurator tool to simplify complex B2B ordering.
+          </li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-section border-t border-colors.hairline-soft bg-colors.canvas">
+<div class="max-w-[1280px] mx-auto px-xxl flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="font-heading-sm text-heading-sm font-bold text-colors.ink-deep tracking-tight">
+        RK Electricals
+      </div>
+<div class="flex flex-wrap justify-center gap-xl">
+<a class="font-body-sm text-body-sm text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Warranty</a>
+<a class="font-body-sm text-body-sm text-colors.slate hover:text-colors.ink-deep transition-colors" href="#">Support</a>
+</div>
+<div class="font-body-sm text-body-sm text-colors.slate">
+        © 2024 RK Electricals. All rights reserved.
+      </div>
+</div>
+</footer>
+</body></html>
