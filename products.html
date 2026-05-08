@@ -46,13 +46,28 @@
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
 
     #mobile-menu {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
     }
-    #mobile-menu.open { max-height: 400px; }
+    #mobile-menu.open { max-height: 700px; }
+
+    #products-mobile-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .products-dropdown { transition: opacity 0.15s ease, transform 0.15s ease; }
+    .products-dropdown-wrapper:hover .products-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
 
     .fab-action {
       opacity: 0;
@@ -74,8 +89,19 @@
     #fab-main:not(.open) #fab-icon-chat { transform: rotate(0deg) scale(1); opacity: 1; }
     #fab-main:not(.open) #fab-icon-x    { transform: rotate(-90deg) scale(0); opacity: 0; }
 
-    .product-img-wrap { transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
-    .product-img-wrap:hover { transform: scale(1.03); }
+    .product-card {
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,77,176,0.12);
+    }
+    .product-card img {
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .product-card:hover img {
+      transform: scale(1.04);
+    }
   </style>
 </head>
 <body class="bg-surface font-sans text-ink antialiased">
@@ -89,7 +115,23 @@
       </a>
       <div class="hidden md:flex items-center gap-7">
         <a href="index.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Home</a>
-        <a href="products.html" class="text-sm font-semibold text-primary relative after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full">Products</a>
+        <div class="relative products-dropdown-wrapper">
+          <a href="products.html" class="text-sm font-semibold text-primary relative after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full flex items-center gap-1 py-1">
+            Products
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round"/></svg>
+          </a>
+          <div class="products-dropdown absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 opacity-0 pointer-events-none transform translate-y-1">
+            <div class="bg-white rounded-2xl border border-hairline-soft shadow-[0_8px_30px_rgba(0,0,0,0.1)] p-2 w-64">
+              <a href="products.html" class="block px-3 py-2 text-xs font-bold text-primary uppercase tracking-[0.1em] mb-1">All Products</a>
+              <a href="product-lights.html" class="block px-3 py-2 text-sm text-ink-2 hover:bg-primary-50 hover:text-primary rounded-lg transition-colors duration-150">Illumination &amp; Lights</a>
+              <a href="product-fans.html" class="block px-3 py-2 text-sm text-ink-2 hover:bg-primary-50 hover:text-primary rounded-lg transition-colors duration-150">Ceiling Fans</a>
+              <a href="product-water-purifiers.html" class="block px-3 py-2 text-sm text-ink-2 hover:bg-primary-50 hover:text-primary rounded-lg transition-colors duration-150">Water Purifiers</a>
+              <a href="product-chimneys.html" class="block px-3 py-2 text-sm text-ink-2 hover:bg-primary-50 hover:text-primary rounded-lg transition-colors duration-150">Chimneys</a>
+              <a href="product-hardware.html" class="block px-3 py-2 text-sm text-ink-2 hover:bg-primary-50 hover:text-primary rounded-lg transition-colors duration-150">Electrical Hardware &amp; Wiring</a>
+              <a href="product-switchgear.html" class="block px-3 py-2 text-sm text-ink-2 hover:bg-primary-50 hover:text-primary rounded-lg transition-colors duration-150">Switchgear &amp; Protection</a>
+            </div>
+          </div>
+        </div>
         <a href="about.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">About</a>
         <a href="contact.html" class="text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-150">Contact</a>
       </div>
@@ -107,7 +149,23 @@
   <div id="mobile-menu" class="md:hidden bg-white border-t border-hairline-soft">
     <div class="px-4 pt-3 pb-5 flex flex-col gap-1">
       <a href="index.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Home</a>
-      <a href="products.html" class="px-3 py-2.5 text-sm font-semibold text-primary bg-primary-50 rounded-lg">Products</a>
+      <div>
+        <button id="products-mobile-btn" class="w-full px-3 py-2.5 text-sm font-semibold text-primary bg-primary-50 rounded-lg flex items-center justify-between">
+          Products
+          <svg id="products-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round"/></svg>
+        </button>
+        <div id="products-mobile-sub">
+          <div class="pl-3 pr-1 pt-1 pb-2 flex flex-col gap-0.5">
+            <a href="products.html" class="px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-50 rounded-lg transition-colors duration-150">All Products</a>
+            <a href="product-lights.html" class="px-3 py-2 text-sm text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Illumination &amp; Lights</a>
+            <a href="product-fans.html" class="px-3 py-2 text-sm text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Ceiling Fans</a>
+            <a href="product-water-purifiers.html" class="px-3 py-2 text-sm text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Water Purifiers</a>
+            <a href="product-chimneys.html" class="px-3 py-2 text-sm text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Chimneys</a>
+            <a href="product-hardware.html" class="px-3 py-2 text-sm text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Electrical Hardware</a>
+            <a href="product-switchgear.html" class="px-3 py-2 text-sm text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Switchgear &amp; Protection</a>
+          </div>
+        </div>
+      </div>
       <a href="about.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">About</a>
       <a href="contact.html" class="px-3 py-2.5 text-sm font-medium text-ink-2 hover:bg-surface-low rounded-lg transition-colors duration-150">Contact</a>
       <a href="contact.html" class="mt-2 py-3 text-sm font-bold bg-primary text-white rounded-full text-center">Shop Now</a>
@@ -117,273 +175,122 @@
 
 
 <!-- ===================== HERO ===================== -->
-<section class="bg-white py-16 md:py-24 text-center relative overflow-hidden">
+<section class="bg-primary py-16 md:py-24 text-center relative overflow-hidden">
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <div style="position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:80%;height:130%;background:radial-gradient(ellipse,rgba(0,100,224,0.05) 0%,transparent 65%);"></div>
+    <div style="position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:90%;height:180%;background:radial-gradient(ellipse,rgba(255,255,255,0.08) 0%,transparent 60%);"></div>
   </div>
   <div class="relative max-w-4xl mx-auto px-4 sm:px-6">
-    <div class="inline-flex items-center gap-2 bg-primary-50 text-primary text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 reveal">
-      <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
-      Premium Selection
-    </div>
-    <h1 class="text-4xl sm:text-5xl md:text-[3.2rem] font-extrabold text-ink leading-[1.12] tracking-tight mb-5 reveal reveal-delay-1">
-      Premium <span class="text-primary-mid">Electricals</span>
+    <h1 class="text-4xl sm:text-5xl md:text-[3.2rem] font-extrabold text-white leading-[1.12] tracking-tight mb-5 reveal">
+      Our Products
     </h1>
-    <p class="text-lg text-ink-2 leading-relaxed max-w-2xl mx-auto reveal reveal-delay-2">
-      Discover our curated selection of high-precision home appliances and electrical fittings designed for modern living spaces.
+    <p class="text-lg text-blue-100 leading-relaxed max-w-2xl mx-auto reveal reveal-delay-1">
+      Curated selection of premium electrical products and appliances from India's most trusted brands. Quality you can count on, expertise you can rely on.
     </p>
   </div>
 </section>
 
 
-<!-- ===================== PRODUCTS ===================== -->
-<main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+<!-- ===================== PRODUCTS GRID ===================== -->
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-  <!-- Illumination & Lights -->
-  <section class="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20 md:mb-28 reveal">
-    <div class="w-full md:w-1/2">
-      <div class="rounded-4xl overflow-hidden bg-surface-low border border-hairline-soft product-img-wrap" style="aspect-ratio:4/3;">
-        <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Lights+%26+Illumination" alt="Illumination and Lights" class="w-full h-full object-cover"/>
+    <!-- Card 1: Illumination & Lights -->
+    <div class="product-card bg-white rounded-3xl border border-hairline-soft overflow-hidden reveal">
+      <div class="overflow-hidden" style="aspect-ratio:4/3;">
+        <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Illumination+%26+Lights" alt="Illumination and Lights" class="w-full h-full object-cover"/>
+      </div>
+      <div class="p-6">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.12em] mb-2">Category</div>
+        <h2 class="text-lg font-extrabold text-ink mb-2 tracking-tight">Illumination &amp; Lights</h2>
+        <p class="text-ink-2 text-sm leading-[1.7] mb-5">LED panels, smart bulbs, decorative chandeliers, and outdoor lights from Philips, Syska, Havells, and Crompton. Energy-efficient solutions for every space.</p>
+        <a href="product-lights.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.25)]">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
-    <div class="w-full md:w-1/2 space-y-6">
-      <div>
-        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Category</div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-3 tracking-tight">Illumination &amp; Lights</h2>
-        <p class="text-ink-2 text-[15px] leading-[1.75]">Elevate your spaces with our precision-engineered lighting solutions. From ambient room lighting to focused task illumination.</p>
-      </div>
-      <div>
-        <h3 class="text-sm font-bold text-ink mb-3 pb-2 border-b border-hairline-soft">Featured Brands</h3>
-        <ul class="space-y-2.5">
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Philips - Smart Hue &amp; LED Panels
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Syska - Energy Efficient Bulbs
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Havells - Decorative Chandeliers
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Crompton - Outdoor &amp; Garden Lights
-          </li>
-        </ul>
-      </div>
-      <a href="contact.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.3)]">
-        View Details
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-  </section>
 
-  <!-- Ceiling Fans -->
-  <section class="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-16 mb-20 md:mb-28 reveal">
-    <div class="w-full md:w-1/2">
-      <div class="rounded-4xl overflow-hidden bg-surface-low border border-hairline-soft product-img-wrap" style="aspect-ratio:4/3;">
+    <!-- Card 2: Ceiling Fans -->
+    <div class="product-card bg-white rounded-3xl border border-hairline-soft overflow-hidden reveal reveal-delay-1">
+      <div class="overflow-hidden" style="aspect-ratio:4/3;">
         <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Ceiling+Fans" alt="Ceiling Fans" class="w-full h-full object-cover"/>
       </div>
-    </div>
-    <div class="w-full md:w-1/2 space-y-6">
-      <div>
-        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Category</div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-3 tracking-tight">Ceiling Fans</h2>
-        <p class="text-ink-2 text-[15px] leading-[1.75]">High-performance aerodynamics meets modern aesthetics. Silent operation with superior air delivery for maximum comfort.</p>
+      <div class="p-6">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.12em] mb-2">Category</div>
+        <h2 class="text-lg font-extrabold text-ink mb-2 tracking-tight">Ceiling Fans</h2>
+        <p class="text-ink-2 text-sm leading-[1.7] mb-5">High-performance BLDC and aerodynamic ceiling fans from Atomberg, Orient, Havells, and Crompton. Silent operation with superior air delivery for maximum comfort.</p>
+        <a href="product-fans.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.25)]">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
-      <div>
-        <h3 class="text-sm font-bold text-ink mb-3 pb-2 border-b border-hairline-soft">Featured Brands</h3>
-        <ul class="space-y-2.5">
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Atomberg - Award-winning BLDC Fans
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Orient - Aeroquiet Series
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Havells - Stealth BLDC
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Crompton - SilentPro
-          </li>
-        </ul>
-      </div>
-      <a href="contact.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.3)]">
-        Read More
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </div>
-  </section>
 
-  <!-- Water Purifiers -->
-  <section class="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20 md:mb-28 reveal">
-    <div class="w-full md:w-1/2">
-      <div class="rounded-4xl overflow-hidden bg-surface-low border border-hairline-soft product-img-wrap" style="aspect-ratio:4/3;">
+    <!-- Card 3: Water Purifiers -->
+    <div class="product-card bg-white rounded-3xl border border-hairline-soft overflow-hidden reveal reveal-delay-2">
+      <div class="overflow-hidden" style="aspect-ratio:4/3;">
         <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Water+Purifiers" alt="Water Purifiers" class="w-full h-full object-cover"/>
       </div>
-    </div>
-    <div class="w-full md:w-1/2 space-y-6">
-      <div>
-        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Category</div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-3 tracking-tight">Water Purifiers</h2>
-        <p class="text-ink-2 text-[15px] leading-[1.75]">Advanced RO and UV filtration systems ensuring every drop is safe, clean, and fortified with essential minerals.</p>
+      <div class="p-6">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.12em] mb-2">Category</div>
+        <h2 class="text-lg font-extrabold text-ink mb-2 tracking-tight">Water Purifiers</h2>
+        <p class="text-ink-2 text-sm leading-[1.7] mb-5">Advanced RO + UV + UF filtration systems from Kent, Aquaguard, Pureit, and Livpure. Ensuring every drop is safe, clean, and rich in essential minerals.</p>
+        <a href="product-water-purifiers.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.25)]">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
-      <div>
-        <h3 class="text-sm font-bold text-ink mb-3 pb-2 border-b border-hairline-soft">Featured Brands</h3>
-        <ul class="space-y-2.5">
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Kent - RO + UV + UF
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Aquaguard - Aura Series
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Pureit - Copper+ Mineral RO
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Livpure - Smart Touch
-          </li>
-        </ul>
-      </div>
-      <a href="contact.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.3)]">
-        View Details
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </div>
-  </section>
 
-  <!-- Chimneys -->
-  <section class="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-16 mb-20 md:mb-28 reveal">
-    <div class="w-full md:w-1/2">
-      <div class="rounded-4xl overflow-hidden bg-surface-low border border-hairline-soft product-img-wrap" style="aspect-ratio:4/3;">
+    <!-- Card 4: Chimneys -->
+    <div class="product-card bg-white rounded-3xl border border-hairline-soft overflow-hidden reveal reveal-delay-3">
+      <div class="overflow-hidden" style="aspect-ratio:4/3;">
         <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Chimneys" alt="Chimneys" class="w-full h-full object-cover"/>
       </div>
-    </div>
-    <div class="w-full md:w-1/2 space-y-6">
-      <div>
-        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Category</div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-3 tracking-tight">Chimneys</h2>
-        <p class="text-ink-2 text-[15px] leading-[1.75]">Keep your kitchen fresh and smoke-free with our powerful, low-noise suction chimneys. Designed for efficiency and style.</p>
+      <div class="p-6">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.12em] mb-2">Category</div>
+        <h2 class="text-lg font-extrabold text-ink mb-2 tracking-tight">Chimneys</h2>
+        <p class="text-ink-2 text-sm leading-[1.7] mb-5">Powerful, low-noise kitchen chimneys from Faber, Hindware, Glen, and Elica. Keep your kitchen fresh and smoke-free with sleek, high-suction designs built for Indian cooking.</p>
+        <a href="product-chimneys.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.25)]">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
-      <div>
-        <h3 class="text-sm font-bold text-ink mb-3 pb-2 border-b border-hairline-soft">Featured Brands</h3>
-        <ul class="space-y-2.5">
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Faber - Italian Excellence
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Hindware - Smart Cleantech
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Glen - Classic European Designs
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Elica - Intelligent Extraction
-          </li>
-        </ul>
-      </div>
-      <a href="contact.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.3)]">
-        View Details
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </div>
-  </section>
 
-  <!-- Electrical Hardware & Wiring -->
-  <section class="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20 md:mb-28 reveal">
-    <div class="w-full md:w-1/2">
-      <div class="rounded-4xl overflow-hidden bg-surface-low border border-hairline-soft product-img-wrap" style="aspect-ratio:4/3;">
+    <!-- Card 5: Electrical Hardware & Wiring -->
+    <div class="product-card bg-white rounded-3xl border border-hairline-soft overflow-hidden reveal reveal-delay-4">
+      <div class="overflow-hidden" style="aspect-ratio:4/3;">
         <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Electrical+Hardware" alt="Electrical Hardware and Wiring" class="w-full h-full object-cover"/>
       </div>
-    </div>
-    <div class="w-full md:w-1/2 space-y-6">
-      <div>
-        <div class="text-xs font-bold text-primary uppercase tracking-[0.15em] mb-3">Category</div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-3 tracking-tight">Electrical Hardware &amp; Wiring</h2>
-        <p class="text-ink-2 text-[15px] leading-[1.75]">Complete range of switches, sockets, MCBs, cables, and wiring accessories from trusted brands for professional and home installations.</p>
+      <div class="p-6">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.12em] mb-2">Category</div>
+        <h2 class="text-lg font-extrabold text-ink mb-2 tracking-tight">Electrical Hardware &amp; Wiring</h2>
+        <p class="text-ink-2 text-sm leading-[1.7] mb-5">Complete range of modular switches, sockets, wires, cables, and accessories from Legrand, Havells, Polycab, and Anchor. Professional quality for every installation.</p>
+        <a href="product-hardware.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.25)]">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
-      <div>
-        <h3 class="text-sm font-bold text-ink mb-3 pb-2 border-b border-hairline-soft">Featured Brands</h3>
-        <ul class="space-y-2.5">
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Legrand - Modular Switches &amp; Sockets
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Havells - MCBs &amp; Distribution Boards
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Polycab - Wires &amp; Cables
-          </li>
-          <li class="flex items-center gap-2.5 text-[15px] text-ink-2">
-            <div class="w-5 h-5 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-3 h-3 text-primary fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
-            Anchor - Switches &amp; Accessories
-          </li>
-        </ul>
-      </div>
-      <a href="contact.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.3)]">
-        View Details
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </div>
-  </section>
 
+    <!-- Card 6: Switchgear & Protection -->
+    <div class="product-card bg-white rounded-3xl border border-hairline-soft overflow-hidden reveal reveal-delay-5">
+      <div class="overflow-hidden" style="aspect-ratio:4/3;">
+        <img src="https://placehold.co/800x600/EFF4FF/004db0?text=Switchgear+%26+Protection" alt="Switchgear and Protection" class="w-full h-full object-cover"/>
+      </div>
+      <div class="p-6">
+        <div class="text-xs font-bold text-primary uppercase tracking-[0.12em] mb-2">Category</div>
+        <h2 class="text-lg font-extrabold text-ink mb-2 tracking-tight">Switchgear &amp; Protection</h2>
+        <p class="text-ink-2 text-sm leading-[1.7] mb-5">MCBs, RCCBs, distribution boards, isolators, and surge protectors from Schneider, Siemens, ABB, and L&T. Reliable circuit protection for homes and businesses.</p>
+        <a href="product-switchgear.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary-dark transition-colors duration-150 active:scale-95 shadow-[0_4px_14px_rgba(0,77,176,0.25)]">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
 </main>
 
 
@@ -509,6 +416,18 @@
       iconX.classList.add('hidden');
     }
   });
+
+  const productsMobileBtn = document.getElementById('products-mobile-btn');
+  const productsMobileSub = document.getElementById('products-mobile-sub');
+  const productsChevron = document.getElementById('products-chevron');
+  let productsSubOpen = false;
+  if (productsMobileBtn) {
+    productsMobileBtn.addEventListener('click', () => {
+      productsSubOpen = !productsSubOpen;
+      productsMobileSub.style.maxHeight = productsSubOpen ? productsMobileSub.scrollHeight + 'px' : '0';
+      productsChevron.style.transform = productsSubOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+  }
 
   let fabOpen = false;
   const fabMain = document.getElementById('fab-main');
